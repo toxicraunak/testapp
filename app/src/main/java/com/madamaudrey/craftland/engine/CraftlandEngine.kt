@@ -327,7 +327,7 @@ object CraftlandEngine {
                 if (!entry.isDirectory) {
                     val data = zis.readBytes()
                     rawEntries[entry.name] = data
-                    val m = Regex("^(\d{5,20})/").find(entry.name)
+                    val m = Regex("^(\\d{5,20})/").find(entry.name)
                     if (m != null && oldUid == null) {
                         oldUid = m.groupValues[1].toLongOrNull()
                     }
@@ -339,13 +339,13 @@ object CraftlandEngine {
         for ((origName, data) in rawEntries) {
             val base = origName.substringAfterLast("/")
             val renamed = base
-                .replace(Regex("ProjectData_slot_\d+\.bytes"), "ProjectData_slot_${safeSlot}.bytes")
-                .replace(Regex("ProjectData_slot_\d+\.meta"), "ProjectData_slot_${safeSlot}.meta")
-                .replace(Regex("ProjectEditRecord_slot_\d+\.meta\.json"), "ProjectEditRecord_slot_${safeSlot}.meta.json")
-                .replace(Regex("ProjectEditRecord_slot_\d+\.meta$"), "ProjectEditRecord_slot_${safeSlot}.meta")
-                .replace(Regex("SceneReview_\d+\.bytes"), "SceneReview_${safeSlot}.bytes")
-                .replace(Regex("UserLevelData_C_\d+\.bytes"), "UserLevelData_C_${safeSlot}.bytes")
-                .replace(Regex("UserLevelData_\d+\.bytes"), "UserLevelData_${safeSlot}.bytes")
+                .replace(Regex("ProjectData_slot_\\d+\\.bytes"), "ProjectData_slot_${safeSlot}.bytes")
+                .replace(Regex("ProjectData_slot_\\d+\\.meta"), "ProjectData_slot_${safeSlot}.meta")
+                .replace(Regex("ProjectEditRecord_slot_\\d+\\.meta\\.json"), "ProjectEditRecord_slot_${safeSlot}.meta.json")
+                .replace(Regex("ProjectEditRecord_slot_\\d+\\.meta$"), "ProjectEditRecord_slot_${safeSlot}.meta")
+                .replace(Regex("SceneReview_\\d+\\.bytes"), "SceneReview_${safeSlot}.bytes")
+                .replace(Regex("UserLevelData_C_\\d+\\.bytes"), "UserLevelData_C_${safeSlot}.bytes")
+                .replace(Regex("UserLevelData_\\d+\\.bytes"), "UserLevelData_${safeSlot}.bytes")
 
             val patched = if (oldUid != null && (renamed.endsWith(".bytes") || renamed.endsWith(".meta"))) {
                 try {
